@@ -1,0 +1,78 @@
+import turtle
+import random
+
+screen=turtle.Screen()
+screen.title("sahil khan")
+screen.bgcolor("black")
+screen.setup(400, 700)
+screen.tracer(0)
+
+Sahil=turtle.Turtle()
+Sahil.shape("triangle")
+Sahil.color("green")
+Sahil.penup()
+Sahil.goto(0,0)
+Sahil.direction = "stop"
+
+Khan=turtle.Turtle()
+Khan.shape("circle")
+Khan.color("red")
+Khan.penup()
+Khan.goto(0, 200)
+
+score = 0
+Don=turtle.Turtle()
+Don.color("white")
+Don.penup()
+Don.goto(0, 300)
+Don.write(f"Score: {score}", align="center", font=("arial" ,20, "bold"))     
+
+def up(): Sahil.direction = "up"
+def down(): Sahil.direction = "down"
+def left (): Sahil.direction = "left"
+def right(): Sahil.direction = "right"
+
+def button (x, y, text, cmd):
+       b=turtle.Turtle()
+       b.shape("circle")
+       b.color("gray")
+       b.shapesize(2, 4)
+       b.penup()
+       b.goto(x, y)
+       b.write(text, align="center", font=("arial" ,12, "bold")) 
+       b.onclick(lambda x, y: cmd()) 
+       
+button(0, -250, "UP", up)
+button(0, -300, "DOWN", down)
+button(-80, -285, "LEFT", left)
+button (80, -285, "RIGHT", right)
+
+def move():
+        if Sahil.direction == "up": Sahil.sety(Sahil.ycor()+ 30)       
+        if Sahil.direction == "down": Sahil.sety(Sahil.ycor()- 30)
+        if Sahil.direction == "left": Sahil.setx(Sahil.xcor()- 30)
+        if Sahil.direction == "right": Sahil.setx(Sahil.xcor()+ 30)
+       
+def game():
+        move()
+        screen.update()
+        
+        if Sahil.distance(Khan) < 20:
+            x = random.randint(-180, 180)
+            y = random.randint(-180, 180)
+            Khan.goto(x, y)
+            global score 
+            score += 10
+            Don.clear()
+            Don.write(f"Score: {score}", align="center", font=("arial" ,20, "bold"))            
+        screen.ontimer(game, 100)
+    
+game()
+screen.mainloop()
+        
+        
+        
+
+    
+    
+    
